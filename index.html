@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada Corporativa RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Universidade Corporativa: O Desafio</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span>🔒 Segurança:</span>
+                    <div class="progress-bg"><div id="bar-seguranca" class="progress-fill" style="width: 50%;"></div></div>
+                </div>
+                <div class="status-item">
+                    <span>⭐ Reputação:</span>
+                    <div class="progress-bg"><div id="bar-reputacao" class="progress-fill" style="width: 50%;"></div></div>
+                </div>
+            </div>
+        </header>
+
+        <main id="game-card">
+            <h2 id="fase-titulo">Carregando história...</h2>
+            <p id="fase-texto">O cenário aparecerá aqui.</p>
+            <div id="feedback-box" class="feedback hidden"></div>
+            <div id="opcoes-container" class="opcoes-list"></div>
+        </main>
+    </div>
+
+    <script src="cenarios.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
