@@ -131,7 +131,7 @@ const cenariosRPG = {
                 proximo: "compliance_3"
             },
             {
-                texto: "Relata o fato detalhadamente através do Canal de Denúncias / Linha Ética oficial da empresa, garantindo o anonimato e a apuração justa.",
+                texto: "Relata o fato detalhadamente através do Canal de Denúncias / Linha Ética oficial da empresa, guaranteeing o anonimato e a apuração justa.",
                 feedback: "🛡️ Atitude correta! O Canal de Denúncias existe exatamente para proteger a empresa e os colaboradores, tratando os casos com sigilo e profissionalismo.",
                 impacto: { seguranca: 20, reputacao: 30 },
                 proximo: "compliance_3"
@@ -146,25 +146,113 @@ const cenariosRPG = {
                 texto: "Muda discretamente de assunto. Você entende que informações confidenciais estratégicas não podem ser compartilhadas sob hipótese alguma.",
                 feedback: "🌟 Excelente! Você seguiu as regras estritas de Insider Trading (Uso de Informações Privilegiadas), protegendo a empresa e a si mesmo de crimes financeiros.",
                 impacto: { seguranca: 15, reputacao: 20 },
-                proximo: "fim_jogo"
+                proximo: "fim_capitulo_2"
             },
             {
                 texto: "Comenta apenas de forma enigmática ('Se eu fosse você, comprava ações da nossa empresa amanhã bem cedo...') para ajudar o amigo sem contar o segredo inteiro.",
                 feedback: "🚨 Prática ilegal! Dar dicas ou induzir negócios baseados em dados internos confidenciais configura vazamento de informação privilegiada e pode gerar demissão por justa causa e processos criminais.",
                 impacto: { seguranca: -30, reputacao: -30 },
-                proximo: "fim_jogo"
+                proximo: "fim_capitulo_2"
             },
             {
                 texto: "Conta os detalhes para o seu melhor amigo ali na mesa, mas faz ele prometer por juramento que não vai contar para ninguém e nem operar na Bolsa.",
                 feedback: "🚨 Vazamento grave! A governança corporativa exige sigilo total. Uma vez que a informação sai do seu controle, o risco reputacional e o impacto no valor de mercado da companhia são gigantescos.",
                 impacto: { seguranca: -25, reputacao: -25 },
+                proximo: "fim_capitulo_2"
+            }
+        ]
+    },
+    fim_capitulo_2: {
+        titulo: "Capítulo 2 Concluído com Sucesso!",
+        texto: "Módulos de conformidade e integridade checados no sistema. O próximo passo do seu onboarding envolve a conexão humana, o respeito no ambiente de trabalho e o DNA cultural da empresa.",
+        opcoes: [
+            {
+                texto: "Iniciar Capítulo 3: Recursos Humanos ➔",
+                feedback: "Acessando diretrizes de Cultura e Pessoas...",
+                impacto: {},
+                proximo: "rh_1"
+            }
+        ]
+    },
+
+    // ==========================================
+    // CAPÍTULO 3: RECURSOS HUMANOS
+    // ==========================================
+    rh_1: {
+        titulo: "Capítulo 3: Recursos Humanos - Missão 1",
+        texto: "O clima na sua equipe está um pouco tenso devido aos prazos apertados. Durante um alinhamento, um colega de equipe discorda de uma ideia sua e responde de maneira visivelmente grosseira e ríspida na frente de outros colaboradores. Como você reage?",
+        opcoes: [
+            {
+                texto: "Responde à altura imediatamente para não demonstrar fraqueza perante a equipe e deixar claro que você não aceita desaforo.",
+                feedback: "❌ Alerta de conflito! Responder com agressividade gera um ciclo destrutivo, quebra o clima organizacional e pode ser visto como má conduta profissional por ambas as partes.",
+                impacto: { seguranca: 0, reputacao: -20 },
+                proximo: "rh_2"
+            },
+            {
+                texto: "Mantém a calma no momento, foca na resolução do problema técnico e, após a reunião, chama o colega para um feedback individual, aplicando a Comunicação Não-Violenta.",
+                feedback: "🌟 Exemplo de inteligência emocional! Você desarmou o conflito de forma madura, manteve o respeito profissional e fortaleceu sua liderança e reputação.",
+                impacto: { seguranca: 5, reputacao: 25 },
+                proximo: "rh_2"
+            },
+            {
+                texto: "Fica em silêncio, mas envia uma mensagem para o gestor dele reclamando na mesma hora, exigindo uma punição pública para o colega.",
+                feedback: "⚠️ Embora você tenha o direito de reportar grosserias, tentar 'escalar' o problema imediatamente sem tentar um diálogo maduro antes pode saturar os canais de gestão por problemas interpessoais cotidianos.",
+                impacto: { seguranca: 0, reputacao: -5 },
+                proximo: "rh_2"
+            }
+        ]
+    },
+    rh_2: {
+        titulo: "Capítulo 3: Recursos Humanos - Missão 2",
+        texto: "Durante o período de avaliação para uma nova vaga de liderança na área, você ouve um gestor fazer comentários preconceituosos de forma 'descontraída' sobre o gênero ou orientação de um candidato muito qualificado, justificando que o perfil dele 'não se encaixaria na cultura agressiva da área'. O que você faz?",
+        opcoes: [
+            {
+                texto: "Ri da piada para não criar um clima chato com o gestor, considerando que a decisão de contratação não é sua mesmo.",
+                feedback: "🚨 Discriminação por omissão. Rir ou fingir que não ouviu discursos preconceituosos valida e perpetua ambientes tóxicos, ferindo gravemente a política de diversidade e inclusão da empresa.",
+                impacto: { seguranca: -10, reputacao: -25 },
+                proximo: "rh_3"
+            },
+            {
+                texto: "Não concorda com a atitude, mas prefere não se envolver para evitar sofrer retaliações políticas dentro do departamento.",
+                feedback: "⚠️ A neutralidade diante do preconceito enfraquece os pilares do RH. Ambientes inclusivos são construídos pela coragem moral de todos.",
+                impacto: { seguranca: 0, reputacao: -10 },
+                proximo: "rh_3"
+            },
+            {
+                texto: "Se posiciona contra o comentário de maneira profissional e formaliza o ocorrido para o Business Partner (BP) de RH ou canal ético para garantir um processo justo.",
+                feedback: "🛡️ Defensor da Cultura! Você garantiu o respeito aos direitos humanos e à meritocracia ativa dentro da companhia. Essa é a verdadeira governança de pessoas.",
+                impacto: { seguranca: 10, reputacao: 30 },
+                proximo: "rh_3"
+            }
+        ]
+    },
+    rh_3: {
+        titulo: "Capítulo 3: Recursos Humanos - Missão 3",
+        texto: "Frustrado com um atraso na aprovação do seu orçamento de viagem, você sente vontade de desabafar na sua rede social pessoal (LinkedIn ou Instagram). Você digita um texto criticando a burocracia excessiva e o 'engessamento' dos processos internos da empresa. Você clica em publicar?",
+        opcoes: [
+            {
+                texto: "Sim. É sua rede social privada, você tem direito à liberdade de expressão e à sua opinião sincera sobre a sua rotina.",
+                feedback: "🚨 Risco de imagem! Desabafos corporativos negativos públicos expõem processos internos da empresa, prejudicam a marca no mercado (Employer Branding) e quebram as políticas de uso de mídias digitais do RH.",
+                impacto: { seguranca: -15, reputacao: -20 },
+                proximo: "fim_jogo"
+            },
+            {
+                texto: "Não publica. Você compreende que insatisfações internas devem ser resolvidas com os gestores, RH ou canais de feedback oficiais, e não na internet.",
+                feedback: "🌟 Postura impecável. Você soube separar a esfera pública da privada e usou a maturidade profissional para resolver os gargalos organizacionais internamente.",
+                impacto: { seguranca: 5, reputacao: 20 },
+                proximo: "fim_jogo"
+            },
+            {
+                texto: "Publica de forma indireta e anônima em fóruns de internet para continuar reclamando sem que ninguém consiga descobrir seu nome real.",
+                feedback: "⚠️ Embora reduza o risco imediato de demissão, o foco na reclamação externa em vez da busca por soluções internas mantém a insatisfação e não ajuda a melhorar a governança da equipe.",
+                impacto: { seguranca: -5, reputacao: 0 },
                 proximo: "fim_jogo"
             }
         ]
     },
     fim_jogo: {
         titulo: "Treinamento Finalizado!",
-        texto: "Você concluiu os dois primeiros módulos da nossa Universidade Corporativa (Segurança da Informação e Compliance)! Suas decisões moldaram a governança e o nível de blindagem da companhia contra riscos.",
+        texto: "Excelente trabalho! Você cruzou com sucesso a Trilha de Segurança da Informação, Compliance e Recursos Humanos da nossa Universidade Corporativa. Seu perfil operacional está se consolidando de forma ética e protegida.",
         opcoes: [
             {
                 texto: "Reiniciar Simulador (Voltar ao Início)",
